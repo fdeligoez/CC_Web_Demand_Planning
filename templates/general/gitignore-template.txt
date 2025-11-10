@@ -1,0 +1,334 @@
+# .gitignore Template for Data Engineering & Claude Code Projects
+# Customize based on your project type
+
+# ===========================================
+# PYTHON
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===========================================
+# VIRTUAL ENVIRONMENTS
+# ===========================================
+venv/
+env/
+ENV/
+.venv/
+.env/
+.conda/
+conda-meta/
+
+# ===========================================
+# JUPYTER NOTEBOOKS
+# ===========================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+# Uncomment below to ignore notebook outputs
+# *.ipynb
+
+# ===========================================
+# DATA FILES (Customize based on your needs)
+# ===========================================
+# Raw data files
+data/raw/
+data/temp/
+*.csv
+*.xlsx
+*.parquet
+*.json
+*.xml
+*.log
+
+# Large data files
+*.h5
+*.hdf5
+*.pickle
+*.pkl
+
+# ===========================================
+# MICROSOFT FABRIC & POWER BI
+# ===========================================
+# Power BI files
+*.pbix
+*.pbit
+*.pbids
+
+# Fabric workspace files
+.fabricrc
+workspace.json
+
+# Semantic model files (if needed to be excluded)
+# *.semantic-model
+
+# ===========================================
+# DATABASE & CREDENTIALS
+# ===========================================
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Connection strings and secrets
+.env
+.env.*
+secrets.json
+config/secrets/
+credentials.json
+connection_strings.txt
+
+# Azure credentials
+.azure/
+azure.json
+
+# Service principal files
+service_principal.json
+client_secret.txt
+
+# ===========================================
+# CLOUD STORAGE
+# ===========================================
+# Azure Blob Storage local cache
+.azure_cache/
+
+# AWS credentials
+.aws/
+
+# Google Cloud credentials
+.gcloud/
+service-account.json
+
+# ===========================================
+# TESTING
+# ===========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.cache
+
+# ===========================================
+# CODE QUALITY & LINTING
+# ===========================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.flake8
+.black
+.isort.cfg
+
+# ===========================================
+# IDE & EDITOR FILES
+# ===========================================
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# PyCharm
+.idea/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===========================================
+# OPERATING SYSTEM
+# ===========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+
+# ===========================================
+# DOCKER
+# ===========================================
+# Uncomment if using Docker
+# Dockerfile.prod
+# docker-compose.override.yml
+# .dockerignore
+
+# ===========================================
+# NODE.JS (if using Node.js components)
+# ===========================================
+# node_modules/
+# npm-debug.log*
+# yarn-debug.log*
+# yarn-error.log*
+# package-lock.json
+# yarn.lock
+
+# ===========================================
+# LOGS & MONITORING
+# ===========================================
+logs/
+*.log
+log/
+*.out
+*.err
+
+# Application logs
+app.log
+error.log
+debug.log
+pipeline.log
+
+# ===========================================
+# TEMPORARY FILES
+# ===========================================
+tmp/
+temp/
+.tmp/
+*.tmp
+*.bak
+*.swp
+*.old
+
+# ===========================================
+# CLAUDE CODE SPECIFIC
+# ===========================================
+# Exclude if you want to keep settings private
+# .claude/settings.json
+
+# Exclude large model outputs
+outputs/
+generated/
+
+# ===========================================
+# PROJECT SPECIFIC (Customize as needed)
+# ===========================================
+# Model files
+models/
+*.model
+*.joblib
+
+# Reports and outputs (if not needed in version control)
+reports/
+outputs/
+results/
+
+# Cache directories
+cache/
+.cache/
+
+# Configuration files with sensitive data
+config/prod/
+config/local.json
+
+# ===========================================
+# CUSTOMIZATION INSTRUCTIONS
+# ===========================================
+
+"""
+GITIGNORE CUSTOMIZATION:
+
+1. DATA FILES:
+   - Uncomment data file extensions you want to exclude
+   - Add project-specific data formats
+   - Consider data governance requirements
+
+2. CREDENTIALS & SECRETS:
+   - Never commit credentials or API keys
+   - Use environment variables or secret management
+   - Add project-specific credential patterns
+
+3. IDE SETTINGS:
+   - Keep useful VS Code settings
+   - Exclude personal IDE configurations
+   - Share useful development configurations
+
+4. PROJECT-SPECIFIC ADDITIONS:
+   - Add domain-specific file patterns
+   - Include build artifacts
+   - Exclude temporary processing files
+
+EXAMPLE CUSTOMIZATIONS:
+
+For Data Engineering Projects:
+```
+# Add these lines:
+data/bronze/
+data/silver/
+data/gold/
+*.checkpoint/
+spark-warehouse/
+metastore_db/
+```
+
+For Web Applications:
+```
+# Add these lines:
+static/uploads/
+media/
+instance/
+.webassets-cache
+```
+
+For Power BI Projects:
+```
+# Add these lines:
+*.pbix
+Reports/
+Datasets/
+workspace_backup/
+```
+"""

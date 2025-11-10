@@ -1,0 +1,287 @@
+// Power BI Semantic Model Template
+// DAX measures and calculations following star schema design
+
+// ===========================================
+// DATE DIMENSION MEASURES
+// ===========================================
+
+// Current Date Reference
+Current Date = TODAY()
+
+// Year-to-Date Filter
+YTD Filter = 
+FILTER(
+    ALL('Date'[Date]),
+    'Date'[Date] <= MAX('Date'[Date]) &&
+    'Date'[Year] = MAX('Date'[Year])
+)
+
+// Previous Year Same Period
+PYSP Filter = 
+FILTER(
+    ALL('Date'[Date]),
+    'Date'[Date] <= DATE(MAX('Date'[Year]) - 1, MONTH(MAX('Date'[Date])), DAY(MAX('Date'[Date]))) &&
+    'Date'[Year] = MAX('Date'[Year]) - 1
+)
+
+// ===========================================
+// SALES MEASURES (CUSTOMIZE FOR YOUR DOMAIN)
+// ===========================================
+
+// Total Sales
+Total Sales = 
+SUM(FactSales[SalesAmount])
+
+// Total Sales YTD
+Total Sales YTD = 
+CALCULATE(
+    [Total Sales],
+    YTD Filter
+)
+
+// Total Sales Previous Year
+Total Sales PY = 
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+// Sales Growth %
+Sales Growth % = 
+DIVIDE(
+    [Total Sales] - [Total Sales PY],
+    [Total Sales PY],
+    0
+)
+
+// Sales Growth YTD %
+Sales Growth YTD % = 
+VAR CurrentYTD = [Total Sales YTD]
+VAR PreviousYTD = 
+    CALCULATE(
+        [Total Sales],
+        PYSP Filter
+    )
+RETURN
+    DIVIDE(
+        CurrentYTD - PreviousYTD,
+        PreviousYTD,
+        0
+    )
+
+// Average Sales per Transaction
+Avg Sales per Transaction = 
+DIVIDE(
+    [Total Sales],
+    COUNTROWS(FactSales),
+    0
+)
+
+// ===========================================
+// QUANTITY MEASURES
+// ===========================================
+
+// Total Quantity
+Total Quantity = 
+SUM(FactSales[Quantity])
+
+// Average Quantity per Transaction
+Avg Quantity per Transaction = 
+DIVIDE(
+    [Total Quantity],
+    COUNTROWS(FactSales),
+    0
+)
+
+// ===========================================
+// CUSTOMER MEASURES
+// ===========================================
+
+// Total Customers
+Total Customers = 
+DISTINCTCOUNT(FactSales[CustomerID])
+
+// New Customers (customers with first purchase in current period)
+New Customers = 
+SUMX(
+    DimCustomer,
+    IF(
+        DimCustomer[FirstPurchaseDate] >= MIN('Date'[Date]) &&
+        DimCustomer[FirstPurchaseDate] <= MAX('Date'[Date]),
+        1,
+        0
+    )
+)
+
+// Customer Retention Rate
+Customer Retention Rate = 
+VAR CurrentCustomers = [Total Customers]
+VAR PreviousPeriodCustomers = 
+    CALCULATE(
+        [Total Customers],
+        PREVIOUSPERIOD('Date'[Date])
+    )
+VAR ReturningCustomers = 
+    CALCULATE(
+        DISTINCTCOUNT(FactSales[CustomerID]),
+        FILTER(
+            ALL(FactSales),
+            FactSales[CustomerID] IN VALUES(FactSales[CustomerID]) &&
+            CALCULATE(
+                COUNTROWS(FactSales),
+                PREVIOUSPERIOD('Date'[Date])
+            ) > 0
+        )
+    )
+RETURN
+    DIVIDE(ReturningCustomers, PreviousPeriodCustomers, 0)
+
+// ===========================================
+// PRODUCT MEASURES
+// ===========================================
+
+// Total Products Sold
+Total Products Sold = 
+DISTINCTCOUNT(FactSales[ProductID])
+
+// Top Product by Sales
+Top Product by Sales = 
+CALCULATE(
+    MAX(DimProduct[ProductName]),
+    TOPN(
+        1,
+        VALUES(DimProduct[ProductID]),
+        [Total Sales],
+        DESC
+    )
+)
+
+// Product Performance Rank
+Product Performance Rank = 
+RANKX(
+    ALL(DimProduct[ProductName]),
+    [Total Sales],
+    ,
+    DESC
+)
+
+// ===========================================
+// TIME INTELLIGENCE MEASURES
+// ===========================================
+
+// Moving Average (3 months)
+Sales 3M Moving Avg = 
+AVERAGEX(
+    DATESINPERIOD(
+        'Date'[Date],
+        LASTDATE('Date'[Date]),
+        -3,
+        MONTH
+    ),
+    [Total Sales]
+)
+
+// Quarter-to-Date
+Sales QTD = 
+TOTALQTD([Total Sales], 'Date'[Date])
+
+// Month-over-Month Growth
+Sales MoM Growth % = 
+VAR CurrentMonth = [Total Sales]
+VAR PreviousMonth = 
+    CALCULATE(
+        [Total Sales],
+        PREVIOUSMONTH('Date'[Date])
+    )
+RETURN
+    DIVIDE(
+        CurrentMonth - PreviousMonth,
+        PreviousMonth,
+        0
+    )
+
+// ===========================================
+// CONDITIONAL MEASURES
+// ===========================================
+
+// Sales Status
+Sales Status = 
+SWITCH(
+    TRUE(),
+    [Sales Growth %] > 0.1, "Excellent",
+    [Sales Growth %] > 0.05, "Good",
+    [Sales Growth %] > 0, "Fair",
+    "Needs Attention"
+)
+
+// Traffic Light Indicator
+Performance Indicator = 
+SWITCH(
+    TRUE(),
+    [Sales Growth %] >= 0.1, "🟢",
+    [Sales Growth %] >= 0, "🟡",
+    "🔴"
+)
+
+// ===========================================
+// FORMATTING MEASURES
+// ===========================================
+
+// Formatted Sales Amount
+Sales Formatted = 
+FORMAT([Total Sales], "$#,##0,K")
+
+// Formatted Percentage
+Growth Rate Formatted = 
+FORMAT([Sales Growth %], "0.0%")
+
+// ===========================================
+// UTILITY MEASURES
+// ===========================================
+
+// Selected Period Label
+Selected Period = 
+FORMAT(MIN('Date'[Date]), "MMM YYYY") & " - " & FORMAT(MAX('Date'[Date]), "MMM YYYY")
+
+// Data Refresh Time
+Data Refresh Time = 
+FORMAT(NOW(), "DD/MM/YYYY HH:MM")
+
+// Record Count for Validation
+Record Count = 
+COUNTROWS(FactSales)
+
+// ===========================================
+// NOTES FOR CUSTOMIZATION
+// ===========================================
+
+/*
+CUSTOMIZATION INSTRUCTIONS:
+
+1. REPLACE TABLE AND COLUMN NAMES:
+   - FactSales → Your fact table name
+   - DimCustomer → Your customer dimension
+   - DimProduct → Your product dimension
+   - SalesAmount → Your measure column
+   - Quantity → Your quantity column
+
+2. ADAPT MEASURES TO YOUR BUSINESS:
+   - Modify aggregation logic based on your KPIs
+   - Add industry-specific measures
+   - Adjust time periods for your reporting needs
+
+3. ADD YOUR BUSINESS LOGIC:
+   - Define what constitutes "good" vs "poor" performance
+   - Add measures specific to your domain
+   - Include regulatory or compliance measures if needed
+
+4. OPTIMIZE FOR PERFORMANCE:
+   - Use variables for repeated calculations
+   - Consider using SUMMARIZE for complex aggregations
+   - Test measure performance with large datasets
+
+5. MAINTAIN CONSISTENCY:
+   - Use consistent naming conventions
+   - Include comments for complex logic
+   - Group related measures together
+*/

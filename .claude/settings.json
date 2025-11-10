@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright",
+      "mcp__asana",
+      "mcp__brave-search",
+      "mcp__fabric"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|MultiEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import json, sys; data=json.load(sys.stdin); path=data.get('tool_input',{}).get('file_path','') or data.get('tool_input',{}).get('path','') or data.get('tool_input',{}).get('pattern',''); blocked_patterns=['.env', 'secrets/', '.key', 'credentials']; blocked=any(p in path.lower() for p in blocked_patterns); print(f'Blocked access to sensitive file: {path}', file=sys.stderr) if blocked else None; sys.exit(2 if blocked else 0)\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Ping.aiff"
+          }
+        ]
+      }
+    ]
+  },
+  "model": "sonnet"
+}

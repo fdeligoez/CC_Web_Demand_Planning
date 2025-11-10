@@ -1,0 +1,147 @@
+# Core Python Dependencies Template
+# Customize based on your project type and requirements
+
+# ===========================================
+# DATA PROCESSING & ANALYSIS
+# ===========================================
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# ===========================================
+# DATA ENGINEERING & SPARK (Fabric Projects)
+# ===========================================
+# pyspark>=3.4.0                    # Uncomment for Spark projects
+# delta-spark>=2.4.0                # Uncomment for Delta Lake
+# azure-storage-blob>=12.0.0        # Uncomment for Azure storage
+# azure-identity>=1.13.0            # Uncomment for Azure authentication
+
+# ===========================================
+# WEB DEVELOPMENT (Streamlit/FastAPI)
+# ===========================================
+# streamlit>=1.28.0                 # Uncomment for Streamlit apps
+# fastapi>=0.100.0                  # Uncomment for FastAPI services
+# uvicorn>=0.23.0                   # Uncomment for FastAPI server
+# requests>=2.31.0                  # Uncomment for HTTP requests
+
+# ===========================================
+# DATA VISUALIZATION
+# ===========================================
+# plotly>=5.15.0                    # Uncomment for interactive plots
+# matplotlib>=3.7.0                 # Uncomment for static plots
+# seaborn>=0.12.0                   # Uncomment for statistical plots
+
+# ===========================================
+# DATABASE CONNECTIVITY
+# ===========================================
+# pyodbc>=4.0.39                    # Uncomment for SQL Server
+# sqlalchemy>=2.0.0                 # Uncomment for ORM
+# pymongo>=4.4.1                    # Uncomment for MongoDB
+
+# ===========================================
+# TESTING & CODE QUALITY
+# ===========================================
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.7.0
+flake8>=6.0.0
+isort>=5.12.0
+mypy>=1.5.0
+
+# ===========================================
+# UTILITIES
+# ===========================================
+python-dotenv>=1.0.0              # Environment variable management
+pydantic>=2.0.0                   # Data validation
+click>=8.1.0                      # CLI development
+loguru>=0.7.0                     # Enhanced logging
+
+# ===========================================
+# JUPYTER & NOTEBOOKS
+# ===========================================
+# jupyter>=1.0.0                   # Uncomment for Jupyter support
+# ipykernel>=6.25.0                # Uncomment for kernel support
+# nbconvert>=7.7.0                 # Uncomment for notebook conversion
+
+# ===========================================
+# MICROSOFT FABRIC SPECIFIC
+# ===========================================
+# semantic-link-sempy>=0.5.0       # Uncomment for Fabric semantic models
+# powerbiclient>=3.1.0             # Uncomment for Power BI integration
+# notebookutils                     # Available in Fabric environment
+
+# ===========================================
+# POWER BI INTEGRATION
+# ===========================================
+# msal>=1.23.0                     # Microsoft Authentication Library
+# adal>=1.2.7                      # Azure Active Directory Library
+
+# ===========================================
+# DEVELOPMENT DEPENDENCIES
+# ===========================================
+# pre-commit>=3.3.0                # Git hooks
+# bandit>=1.7.5                    # Security linting
+# safety>=2.3.0                    # Security vulnerability check
+
+# ===========================================
+# CUSTOMIZATION INSTRUCTIONS
+# ===========================================
+
+"""
+REQUIREMENTS CUSTOMIZATION:
+
+1. UNCOMMENT RELEVANT SECTIONS:
+   - Remove # from packages you need
+   - Delete unused sections entirely
+
+2. VERSION PINNING STRATEGY:
+   - Use >= for libraries you want to keep updated
+   - Use == for exact versions if needed for stability
+   - Use ~= for compatible release versions
+
+3. PROJECT-SPECIFIC ADDITIONS:
+   - Add domain-specific libraries
+   - Include project-specific utilities
+   - Add internal package dependencies
+
+4. ENVIRONMENT CONSIDERATIONS:
+   - Create separate requirements files for different environments:
+     * requirements.txt (production)
+     * requirements-dev.txt (development)
+     * requirements-test.txt (testing)
+
+5. FABRIC-SPECIFIC NOTES:
+   - Many packages are pre-installed in Fabric environments
+   - Use %pip install in notebooks for additional packages
+   - Check package availability before adding to requirements
+
+EXAMPLE CUSTOMIZATION FOR DATA ENGINEERING PROJECT:
+```
+# Uncomment these lines:
+pyspark>=3.4.0
+delta-spark>=2.4.0
+azure-storage-blob>=12.0.0
+azure-identity>=1.13.0
+plotly>=5.15.0
+semantic-link-sempy>=0.5.0
+
+# Add project-specific packages:
+great-expectations>=0.17.0         # Data quality
+dbt-core>=1.6.0                   # Data transformation
+airflow>=2.7.0                    # Orchestration (if not using Fabric)
+```
+
+EXAMPLE CUSTOMIZATION FOR WEB APP PROJECT:
+```
+# Uncomment these lines:
+streamlit>=1.28.0
+plotly>=5.15.0
+requests>=2.31.0
+sqlalchemy>=2.0.0
+pyodbc>=4.0.39
+
+# Add web-specific packages:
+streamlit-authenticator>=0.2.2    # Authentication
+streamlit-option-menu>=0.3.6      # Navigation
+```
+"""
